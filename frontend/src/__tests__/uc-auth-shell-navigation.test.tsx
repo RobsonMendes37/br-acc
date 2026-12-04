@@ -109,22 +109,24 @@ describe("Flows T00A-T01C & AppShell: Auth Guards, Login/Register, Sidebar, Prof
     ]);
   });
 
-  it("T00A & Guard: Unauthenticated access to /app redirects to Login, validates Zod errors, and enters via Profile Demo", async () => {
+  it("T00A & Guard: Unauthenticated access to /app redirects to Login, enters with one click; credential form validates Zod errors", async () => {
     render(
       <MemoryRouter initialEntries={["/app"]}>
         <App />
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText("Acessar conta")).toBeInTheDocument();
+    expect(await screen.findByText("Acessar plataforma")).toBeInTheDocument();
+    expect(screen.queryByText(/Dr\. Marcelo|Dra\. Carla/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Sandbox local/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Acesso de demonstração/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Ambiente Soberano/i)).not.toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole("button", { name: /Entrar com credencial institucional/i }));
     fireEvent.click(screen.getByRole("button", { name: /^Entrar$/i }));
     expect(await screen.findByText(/Informe um e-mail institucional válido/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Dra\. Carla/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Entrar na plataforma$/i }));
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: /^Painel Inicial$/i })).toBeInTheDocument();
       expect(screen.getByText("PAINEL & BUSCA")).toBeInTheDocument();
@@ -236,7 +238,7 @@ describe("Flows T00A-T01C & AppShell: Auth Guards, Login/Register, Sidebar, Prof
 
     // Logout flow clears token and returns to Login
     fireEvent.click(screen.getByLabelText("Sair"));
-    await waitFor(() => expect(screen.getByText("Acessar conta")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Acessar plataforma")).toBeInTheDocument());
     expect(useAuthStore.getState().token).toBeNull();
   });
 

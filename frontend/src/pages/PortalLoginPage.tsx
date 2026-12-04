@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2 } from "lucide-react";
+import { AlertCircle, ArrowRight, ChevronDown, Eye, EyeOff, Loader2 } from "lucide-react";
 import { loginSchema } from "@/core/security/validators";
 import { useAuthStore } from "@/core/auth/useAuthStore";
 import { useAuditorProfileStore } from "@/core/domain/useAuditorProfileStore";
@@ -14,6 +14,7 @@ export function PortalLoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [showCredentials, setShowCredentials] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,11 +28,9 @@ export function PortalLoginPage() {
     if (ok) navigate("/app");
   };
 
-  const enterAsProfile = (profile: "marcelo-tcu" | "carla-cgu") => {
-    setProfile(profile);
-    enterDemoSession(
-      profile === "marcelo-tcu" ? "marcelo.auditor@tcu.gov.br" : "carla.ribeiro@cgu.gov.br",
-    );
+  const enterPlatform = () => {
+    setProfile("marcelo-tcu");
+    enterDemoSession();
     navigate("/app");
   };
 
@@ -41,12 +40,39 @@ export function PortalLoginPage() {
         <div className="p-7 sm:p-8 space-y-6">
           <div>
             <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Acessar conta
+              Acessar plataforma
             </h1>
             <p className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">
-              Entre com seu e-mail e senha.
+              Painel de auditoria de contratações públicas.
             </p>
           </div>
+
+          <button
+            type="button"
+            onClick={enterPlatform}
+            className="w-full h-11 rounded-lg bg-slate-900 hover:bg-slate-800 active:bg-slate-950 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-950 text-sm font-semibold shadow-xs transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Entrar na plataforma</span>
+            <ArrowRight size={15} />
+          </button>
+
+          <div className="border-t border-slate-200 dark:border-slate-800 pt-4">
+            <button
+              type="button"
+              onClick={() => setShowCredentials((prev) => !prev)}
+              aria-expanded={showCredentials}
+              className="w-full inline-flex items-center justify-center gap-1.5 text-[12px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+            >
+              Entrar com credencial institucional
+              <ChevronDown
+                size={14}
+                className={`transition-transform ${showCredentials ? "rotate-180" : ""}`}
+              />
+            </button>
+          </div>
+
+          {showCredentials && (
+          <>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div className="space-y-1.5">
@@ -108,7 +134,7 @@ export function PortalLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-lg bg-slate-900 hover:bg-slate-800 active:bg-slate-950 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-950 text-sm font-semibold shadow-xs transition-all inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-950 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold shadow-xs transition-all inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>
@@ -124,52 +150,6 @@ export function PortalLoginPage() {
             </button>
           </form>
 
-          <div className="relative flex items-center gap-3 pt-1">
-            <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-            <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
-              ou continuar como
-            </span>
-            <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => enterAsProfile("marcelo-tcu")}
-              className="group px-3 py-2.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-800/70 transition-all flex items-center gap-2.5 text-left cursor-pointer"
-            >
-              <span className="h-7 w-7 rounded-lg bg-slate-900/5 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
-                DM
-              </span>
-              <span className="min-w-0">
-                <span className="block text-xs font-semibold text-slate-900 dark:text-white truncate">
-                  Dr. Marcelo
-                </span>
-                <span className="block text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                  TCU
-                </span>
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => enterAsProfile("carla-cgu")}
-              className="group px-3 py-2.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-800/70 transition-all flex items-center gap-2.5 text-left cursor-pointer"
-            >
-              <span className="h-7 w-7 rounded-lg bg-sky-500/10 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
-                DC
-              </span>
-              <span className="min-w-0">
-                <span className="block text-xs font-semibold text-slate-900 dark:text-white truncate">
-                  Dra. Carla
-                </span>
-                <span className="block text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                  CGU
-                </span>
-              </span>
-            </button>
-          </div>
-
           <div className="pt-1 text-center text-[12px] text-slate-500 dark:text-slate-400">
             Não tem acesso?{" "}
             <Link
@@ -179,6 +159,8 @@ export function PortalLoginPage() {
               Solicitar credencial
             </Link>
           </div>
+          </>
+          )}
         </div>
       </div>
     </AuthCanvasShell>
