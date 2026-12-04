@@ -66,7 +66,7 @@ def _node_to_entity(
     props = dict(node)
     entity_type = labels[0].lower() if labels else "unknown"
     entity_label = labels[0] if labels else None
-    sources = []
+    sources: list[SourceAttribution] = []
     if "source" in props:
         source_val = props.pop("source")
         if isinstance(source_val, list):
@@ -136,6 +136,19 @@ async def get_entity_by_element_id(
         session, "entity_by_element_id", {"element_id": element_id}
     )
     if record is None:
+        clean = _clean_identifier(element_id)
+        if CPF_PATTERN.match(clean) or CNPJ_PATTERN.match(clean):
+            return await get_entity(element_id, session)
+        resolved = await execute_query_single(
+            session,
+            "entity_lookup",
+            {"identifier": clean, "identifier_formatted": element_id},
+        )
+        if resolved:
+            enforce_person_access_policy(resolved["entity_labels"])
+            return _node_to_entity(
+                resolved["e"], resolved["entity_labels"], resolved["entity_id"]
+            )
         raise HTTPException(status_code=404, detail="Entity not found")
     enforce_person_access_policy(record["entity_labels"])
 

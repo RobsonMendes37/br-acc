@@ -1,4 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="4" fill="#060a07"/>
-  <text x="16" y="22" font-family="sans-serif" font-size="18" font-weight="700" fill="#ff9a3c" text-anchor="middle">I</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="core" x1="15" y1="15" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+  <polygon points="20,7.5 30.8,13.75 30.8,26.25 20,32.5 9.2,26.25 9.2,13.75" stroke="#e2e8f0" stroke-opacity="0.9" stroke-width="1.65" stroke-linejoin="round"/>
+  <g stroke="#94a3b8" stroke-opacity="0.75" stroke-width="1.4" stroke-linecap="round">
+    <line x1="20" y1="7.5" x2="20" y2="20"/>
+    <line x1="9.2" y1="26.25" x2="20" y2="20"/>
+    <line x1="30.8" y1="26.25" x2="20" y2="20"/>
+  </g>
+  <circle cx="20" cy="7.5" r="2.2" fill="#f8fafc"/>
+  <circle cx="9.2" cy="26.25" r="2.2" fill="#f8fafc"/>
+  <circle cx="30.8" cy="26.25" r="2.2" fill="#f8fafc"/>
+  <circle cx="20" cy="20" r="4" fill="url(#core)" stroke="#0f172a" stroke-width="1.2"/>
 </svg>

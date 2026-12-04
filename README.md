@@ -1,10 +1,10 @@
-# br/acc open graph
+# BR-ACC Audit
 
 [![WTG Header](docs/brand/bracc-header.jpg)](docs/brand/bracc-header.jpg)
 
 [English](README.md) | [Portugues](docs/pt-BR/README.md)
 
-**Open-source graph infrastructure that cross-references Brazil's public databases to generate actionable intelligence for civic improvement.**
+**BR-ACC Audit** — Continuous public procurement auditing platform built as an evolution and extension of the open-source **br/acc** graph infrastructure, combining Neo4j knowledge graphs, 90 deterministic audit trails (Law No. 14,133/2021), explainable ML prioritization, CGU Lakehouse cross-checking, and anchored GraphRAG reporting.
 
 [![CI](https://github.com/brunoclz/br-acc/actions/workflows/ci.yml/badge.svg)](https://github.com/brunoclz/br-acc/actions/workflows/ci.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
@@ -33,10 +33,42 @@ It makes public data that is already open but scattered across dozens of portals
 
 - **45 implemented ETL pipeline modules** — status is tracked in `docs/source_registry_br_v1.csv` (loaded/partial/stale/blocked/not_built)
 - **Neo4j graph infrastructure** — schema, loaders, and query surface for normalized entities and relationships
-- **React frontend** — search, explore corporate networks, and analyze entity connections
-- **Public API** — programmatic access to graph data via FastAPI
-- **Reproducibility tooling** — one-command local bootstrap plus BYO-data ETL workflow
-- **Privacy-first** — LGPD compliant, public-safe defaults, no personal data exposure
+- **90 Trilhas de Auditoria Determinísticas (TCC-2)** — mapeadas da Lei 14.133/2021 e jurisprudência TCU/CGU em 6 macro-temas (licitações, societário, financeiro, político, servidores e integridade)
+- **Motor Híbrido de Risco & ML Explicável** — Regressão Logística L2 com 27 features estruturais em grafo, calibração analítica de Elkan (2001) e ablação No-CEIS (sem cola de sanções prévias)
+- **React frontend corporativo** — busca unificada, dossiê 360°, matriz analítica de contratos, kanban de investigações e card de inteligência explicável (sem roxo, paleta institucional)
+- **Public API (FastAPI)** — acesso programático ao grafo, endpoints de diagnóstico híbrido, snapshots analíticos e GraphRAG para geração de pareceres
+- **Reproducibility tooling** — suíte automatizada de testes (`289` testes unitários/integração na API + `24` testes no frontend = `313` testes em `br-acc`, compondo `374` testes no ecossistema completo)
+- **Privacy-first** — LGPD compliant, mascaramento de CPF e governança de dados públicos
+
+---
+
+## 🏛️ Guia Rápido de Testes e Reprodutibilidade (TCC-2)
+
+> **Repositório oficial mantido para o TCC-2:** [`RobsonMendes37/br-acc`](https://github.com/RobsonMendes37/br-acc) (evolução e extensão acadêmica sobre a base open-source [`brunoclz/br-acc`](https://github.com/brunoclz/br-acc)).
+>
+> **Repositórios complementares do ecossistema BR-ACC Audit:**
+> - **CGU Audit Lakehouse & ML (2022–2026 + Cofre Cego):** [`RobsonMendes37/relatorios-cgu-open-source`](https://github.com/RobsonMendes37/relatorios-cgu-open-source)
+> - **Roteador Multi-Chave LLM Gateway:** [`RobsonMendes37/llm-key-gateway`](https://github.com/RobsonMendes37/llm-key-gateway)
+
+### Iniciar o Sistema (Docker)
+```bash
+docker compose up -d
+```
+- **Frontend:** http://localhost:3000
+- **API Swagger/Docs:** http://localhost:8000/docs
+- **Neo4j Browser:** http://localhost:7474
+
+### Rodar os Testes Automatizados (313 Testes no `br-acc`)
+```bash
+# 1. Backend API (289 testes unitários aprovados)
+cd api && .venv/bin/pytest tests/unit -v
+
+# 2. Frontend Vitest (24 testes aprovados em 6 suítes)
+cd frontend && ./node_modules/.bin/vitest run
+```
+
+### Modelo de Machine Learning Híbrido (Artefato Aberto)
+O modelo serializado reside em `api/data/hybrid_ml_model_2022_2024.json` (2,2 KB, JSON puro, SHA-256 `5fdc44375cb7ac73d0ce40fd465a7cac568621f5d3b8446741d422dffeb006ba`). O backend realiza a inferência em microssegundos sem carregar bibliotecas externas de ML.
 
 ---
 

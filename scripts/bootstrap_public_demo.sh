@@ -50,7 +50,7 @@ if [[ -z "${NEO4J_PASSWORD:-}" ]]; then
 fi
 
 echo "Starting Docker stack (profile=$PROFILE)..."
-docker compose -f infra/docker-compose.yml up -d
+docker compose -f docker-compose.yml up -d
 
 echo "Waiting for Neo4j container health..."
 for _ in $(seq 1 60); do

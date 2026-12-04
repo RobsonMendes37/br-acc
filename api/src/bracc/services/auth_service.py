@@ -61,6 +61,24 @@ async def register_user(
     return UserResponse(id=record["id"], email=record["email"], created_at=record["created_at"])
 
 
+async def ensure_admin_user(session: AsyncSession, email: str, password: str) -> bool:
+    """Create the first-boot admin account if it does not exist. Returns True when created.
+
+    Idempotent: an existing account is left untouched (its password is never overwritten).
+    """
+    if not email or not password:
+        return False
+    existing = await execute_query_single(session, "user_get_by_email", {"email": email})
+    if existing is not None:
+        return False
+    record = await execute_query_single(
+        session,
+        "user_create",
+        {"id": str(uuid.uuid4()), "email": email, "password_hash": hash_password(password)},
+    )
+    return record is not None
+
+
 async def authenticate_user(
     session: AsyncSession,
     email: str,

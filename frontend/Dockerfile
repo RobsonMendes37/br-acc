@@ -6,6 +6,8 @@ COPY package.json package-lock.json* ./
 RUN npm ci
 
 COPY . .
+ARG VITE_PUBLIC_MODE=true
+ENV VITE_PUBLIC_MODE=${VITE_PUBLIC_MODE}
 RUN npm run build
 
 FROM nginx:alpine

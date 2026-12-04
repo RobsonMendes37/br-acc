@@ -1,92 +1,103 @@
-import { lazy, Suspense, useEffect } from "react";
-import { Navigate, Route, Routes, useParams } from "react-router";
-
-import { AppShell } from "./components/common/AppShell";
-import { PublicShell } from "./components/common/PublicShell";
-import { Spinner } from "./components/common/Spinner";
-import { IS_PATTERNS_ENABLED, IS_PUBLIC_MODE } from "./config/runtime";
-import { Baseline } from "./pages/Baseline";
-import { Dashboard } from "./pages/Dashboard";
-import { Investigations } from "./pages/Investigations";
-import { Landing } from "./pages/Landing";
-import { Login } from "./pages/Login";
-import { Patterns } from "./pages/Patterns";
-import { Register } from "./pages/Register";
-import { Search } from "./pages/Search";
-import { SharedInvestigation } from "./pages/SharedInvestigation";
-import { useAuthStore } from "./stores/auth";
-
-const EntityAnalysis = lazy(() => import("./pages/EntityAnalysis").then((m) => ({ default: m.EntityAnalysis })));
-const Emendas = lazy(() => import("./pages/Emendas").then((m) => ({ default: m.Emendas })));
-
-function RequireAuth({ children }: { children: React.ReactNode }) {
-  const token = useAuthStore((s) => s.token);
-  const restored = useAuthStore((s) => s.restored);
-  if (!restored) return <Spinner />;
-  if (!token) return <Navigate to="/login" replace />;
-  return <>{children}</>;
-}
-
-function RedirectIfAuth({ children }: { children: React.ReactNode }) {
-  const token = useAuthStore((s) => s.token);
-  const restored = useAuthStore((s) => s.restored);
-  if (!restored) return <Spinner />;
-  if (token) return <Navigate to="/app" replace />;
-  return <>{children}</>;
-}
-
-function GraphRedirect() {
-  const { entityId } = useParams();
-  return <Navigate to={`/app/analysis/${entityId}`} replace />;
-}
+import { useEffect } from "react";
+import { Navigate, Route, Routes } from "react-router";
+import { RedirectIfAuth, RequireAuth } from "@/core/auth/AuthGuards";
+import { useAuthStore } from "@/core/auth/useAuthStore";
+import { syncAccessibilityToDom, useAuditorProfileStore } from "@/core/domain/useAuditorProfileStore";
+import { AppShell } from "@/layouts/AppShell";
+import { PublicShell } from "@/layouts/PublicShell";
+import { AnalyticalMatrixPage } from "@/pages/AnalyticalMatrixPage";
+import { AuditorProfilePage } from "@/pages/AuditorProfilePage";
+import { AuditorRegisterPage } from "@/pages/AuditorRegisterPage";
+import { AuditTrailDetailPage } from "@/pages/AuditTrailDetailPage";
+import { AuditTrailsCatalogPage } from "@/pages/AuditTrailsCatalogPage";
+import { CguReportsComparatorPage } from "@/pages/CguReportsComparatorPage";
+import { CompanyDossier360Page } from "@/pages/CompanyDossier360Page";
+import { DossierInteriorPage } from "@/pages/DossierInteriorPage";
+import { ExecutiveDashboardPage } from "@/pages/ExecutiveDashboardPage";
+import { GraphConluioExplorerPage } from "@/pages/GraphConluioExplorerPage";
+import { InvestigationsKanbanPage } from "@/pages/InvestigationsKanbanPage";
+import { PortalLoginPage } from "@/pages/PortalLoginPage";
+import { PublicSharedDossierPage } from "@/pages/PublicSharedDossierPage";
+import { SanctionedVendorsPage } from "@/pages/SanctionedVendorsPage";
+import { StructuralPatternsPage } from "@/pages/StructuralPatternsPage";
+import { UnifiedSearchPage } from "@/pages/UnifiedSearchPage";
+import { WatchlistAlertsPage } from "@/pages/WatchlistAlertsPage";
 
 export function App() {
   const restore = useAuthStore((s) => s.restore);
+  const { fontScale, highContrast, reducedMotion, relaxedReading } = useAuditorProfileStore();
 
   useEffect(() => {
     restore();
   }, [restore]);
 
+  useEffect(() => {
+    syncAccessibilityToDom({ fontScale, highContrast, reducedMotion, relaxedReading });
+  }, [fontScale, highContrast, reducedMotion, relaxedReading]);
+
   return (
     <Routes>
-      {/* Public shell — landing, login, register */}
-      <Route
-        element={IS_PUBLIC_MODE ? <PublicShell /> : (
-          <RedirectIfAuth>
-            <PublicShell />
-          </RedirectIfAuth>
-        )}
-      >
-        <Route index element={<Landing />} />
-        {!IS_PUBLIC_MODE && <Route path="login" element={<Login />} />}
-        {!IS_PUBLIC_MODE && <Route path="register" element={<Register />} />}
+      <Route element={<PublicShell />}>
+        <Route
+          index
+          element={
+            <RedirectIfAuth>
+              <PortalLoginPage />
+            </RedirectIfAuth>
+          }
+        />
+        <Route
+          path="login"
+          element={
+            <RedirectIfAuth>
+              <PortalLoginPage />
+            </RedirectIfAuth>
+          }
+        />
+        <Route
+          path="register"
+          element={
+            <RedirectIfAuth>
+              <AuditorRegisterPage />
+            </RedirectIfAuth>
+          }
+        />
+        <Route path="shared/:token" element={<PublicSharedDossierPage />} />
       </Route>
 
-      {/* Public — shared investigation (no auth, no shell) */}
-      <Route path="shared/:token" element={<SharedInvestigation />} />
-
-      {/* Authenticated shell — the intelligence workspace */}
       <Route
         path="app"
-        element={IS_PUBLIC_MODE ? <AppShell /> : (
+        element={
           <RequireAuth>
             <AppShell />
           </RequireAuth>
-        )}
+        }
       >
-        <Route index element={<Dashboard />} />
-        <Route path="search" element={<Search />} />
-        <Route path="analysis/:entityId" element={<Suspense fallback={<Spinner />}><EntityAnalysis /></Suspense>} />
-        <Route path="emendas" element={<Suspense fallback={<Spinner />}><Emendas /></Suspense>} />
-        <Route path="graph/:entityId" element={<GraphRedirect />} />
-        {IS_PATTERNS_ENABLED && <Route path="patterns" element={<Patterns />} />}
-        {IS_PATTERNS_ENABLED && <Route path="patterns/:entityId" element={<Patterns />} />}
-        <Route path="baseline/:entityId" element={<Baseline />} />
-        {!IS_PUBLIC_MODE && <Route path="investigations" element={<Investigations />} />}
-        {!IS_PUBLIC_MODE && <Route path="investigations/:investigationId" element={<Investigations />} />}
+        <Route index element={<ExecutiveDashboardPage />} />
+        <Route path="search" element={<UnifiedSearchPage />} />
+        <Route path="trilhas" element={<AuditTrailsCatalogPage />} />
+        <Route path="trilhas/:trailId" element={<AuditTrailDetailPage />} />
+        <Route path="tcc-anomalias" element={<Navigate to="/app/trilhas" replace />} />
+        <Route path="fornecedores" element={<SanctionedVendorsPage />} />
+        <Route path="sancionados" element={<SanctionedVendorsPage />} />
+        <Route path="editais" element={<AnalyticalMatrixPage />} />
+        <Route path="matriz" element={<AnalyticalMatrixPage />} />
+        <Route path="empresa" element={<CompanyDossier360Page />} />
+        <Route path="empresa/:entityId" element={<CompanyDossier360Page />} />
+        <Route path="grafo" element={<GraphConluioExplorerPage />} />
+        <Route path="grafo/:entityId" element={<GraphConluioExplorerPage />} />
+        <Route path="analysis/:entityId" element={<GraphConluioExplorerPage />} />
+        <Route path="cgu-comparador" element={<CguReportsComparatorPage />} />
+        <Route path="padroes" element={<StructuralPatternsPage />} />
+        <Route path="patterns" element={<StructuralPatternsPage />} />
+        <Route path="baseline" element={<StructuralPatternsPage />} />
+        <Route path="investigations" element={<InvestigationsKanbanPage />} />
+        <Route path="investigations/:investigationId" element={<DossierInteriorPage />} />
+        <Route path="alertas" element={<WatchlistAlertsPage />} />
+        <Route path="configuracoes" element={<AuditorProfilePage />} />
+        <Route path="perfil" element={<AuditorProfilePage />} />
       </Route>
 
-      {/* Catch-all */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

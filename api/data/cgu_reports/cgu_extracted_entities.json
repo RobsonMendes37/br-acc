@@ -1,0 +1,49 @@
+{
+  "total_entidades_extraidas": 4,
+  "entidades": [
+    {
+      "source_report_id": "CGU_REL_2023_01",
+      "source_report_title": "Auditoria de Conformidade em Dispensas e Inexigibilidades de Licitação",
+      "orgao_origem": "Ministério da Saúde",
+      "ano": 2023,
+      "cnpj": "12345678000195",
+      "nome_empresa": "MEDTECH DISTRIBUIDORA LTDA",
+      "tipo_sancao": "Impedimento de Licitar",
+      "motivo_fatico": "Sobrepreço e entrega fictícia",
+      "metodo_deteccao": "ESTRUTURADO_CGU"
+    },
+    {
+      "source_report_id": "CGU_REL_2023_01",
+      "source_report_title": "Auditoria de Conformidade em Dispensas e Inexigibilidades de Licitação",
+      "orgao_origem": "Ministério da Saúde",
+      "ano": 2023,
+      "cnpj": "98765432000110",
+      "nome_empresa": "BIOEQUIP SUPRIMENTOS HOSPITALARES",
+      "tipo_sancao": "Declaração de Inidoneidade",
+      "motivo_fatico": "Conluio societário e edital relâmpago",
+      "metodo_deteccao": "ESTRUTURADO_CGU"
+    },
+    {
+      "source_report_id": "CGU_REL_2023_02",
+      "source_report_title": "Fiscalização de Obras de Infraestrutura Urbana e Transportes",
+      "orgao_origem": "DNIT / Ministério dos Transportes",
+      "ano": 2023,
+      "cnpj": "11223344000155",
+      "nome_empresa": "PAVIMENTADORA E ENGENHARIA BRASIL S/A",
+      "tipo_sancao": "Multa e Suspensão",
+      "motivo_fatico": "Estouro de limite de aditivos de 25%",
+      "metodo_deteccao": "ESTRUTURADO_CGU"
+    },
+    {
+      "source_report_id": "CGU_REL_2024_01",
+      "source_report_title": "Auditoria Contínua em Contratos de Tecnologia da Informação",
+      "orgao_origem": "Ministério da Educação",
+      "ano": 2024,
+      "cnpj": "55667788000199",
+      "nome_empresa": "DATASYSTEMS SOLUCOES DIGITAIS",
+      "tipo_sancao": "Rescisão Unilateral e CEIS",
+      "motivo_fatico": "Adesão desproporcional a SRP e capital irrisório",
+      "metodo_deteccao": "ESTRUTURADO_CGU"
+    }
+  ]
+}

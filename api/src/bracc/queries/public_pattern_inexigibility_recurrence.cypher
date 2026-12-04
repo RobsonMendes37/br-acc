@@ -1,3 +1,14 @@
+// ==============================================================================
+// TCC BR-ACC | Padrão Estrutural Público — Recorrência de Inexigibilidade no Mesmo Órgão/Objeto
+// Terminologia Jurídica: Lei 14.133/21 Art. 74 • Súmula TCU nº 255 • Inexigibilidade Recorrente
+// Fundamentação Legal Verificada: Lei nº 14.133/2021, Art. 74 (Requisitos objetivos de inviabilidade de competição); Súmula TCU nº 255.
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+//   - Fonte oficial: https://pesquisa.apps.tcu.gov.br/documento/sumula/SUMULA-EJURIS-18838
+// Jurisprudência / Referência Técnica Verificada: Súmula TCU nº 255 e Acórdão TCU nº 2.761/2020-Plenário: Nas inexigibilidades com alegação de exclusividade ou notória especialização, cumpre verificar a veracidade da inviabilidade de competição.
+//   - Fonte oficial: https://pesquisa.apps.tcu.gov.br/documento/sumula/SUMULA-EJURIS-18838
+//   - Fonte oficial: https://pesquisa.apps.tcu.gov.br/documento/jurisprudencia-selecionada/JURISPRUDENCIA-SELECIONADA-100676
+// Descrição Operacional do Filtro: Identifica repetição de contratações por inexigibilidade para objeto e órgão semelhantes em padrão público.
+// ==============================================================================
 MATCH (c:Company)
 WHERE elementId(c) = $company_id
    OR c.cnpj = $company_identifier

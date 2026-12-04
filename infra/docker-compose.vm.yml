@@ -1,0 +1,111 @@
+name: br-acc
+
+services:
+  neo4j:
+    container_name: bracc-neo4j
+    image: neo4j:5.26-community
+    restart: unless-stopped
+    mem_limit: 4g
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_server_memory_heap_initial__size: ${NEO4J_HEAP_INITIAL:-1G}
+      NEO4J_server_memory_heap_max__size: ${NEO4J_HEAP_MAX:-2G}
+      NEO4J_server_memory_pagecache_size: ${NEO4J_PAGECACHE:-1G}
+      NEO4J_dbms_memory_transaction_total_max: 2G
+    volumes:
+      - ./neo4j_data:/data
+      - ./infra/neo4j/init.cypher:/var/lib/neo4j/init.cypher
+    networks:
+      - bracc-net
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "${NEO4J_PASSWORD}", "RETURN 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  api:
+    container_name: bracc-api
+    build:
+      context: ./api
+    restart: unless-stopped
+    mem_limit: 768m
+    env_file:
+      - ./.env
+    environment:
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD}
+      NEO4J_DATABASE: ${NEO4J_DATABASE:-neo4j}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      INVITE_CODE: ${INVITE_CODE:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      APP_ENV: ${APP_ENV:-vm}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      CGU_LAKEHOUSE_URL: "${CGU_LAKEHOUSE_URL-}"
+      CGU_LAKEHOUSE_TIMEOUT_SECONDS: ${CGU_LAKEHOUSE_TIMEOUT_SECONDS:-3.0}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - ./api/data:/app/data
+      - ./RobsonTCC/data:/app/RobsonTCC/data:ro
+      - ./.env:/app/.env
+    networks:
+      - bracc-net
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      cgu-lakehouse:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/meta/health', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+
+  cgu-lakehouse:
+    container_name: bracc-cgu-lakehouse
+    build:
+      context: ./cgu_lakehouse
+      dockerfile: Dockerfile.api
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      CGU_DATA_DIR: /app/data
+      CGU_DB_PATH: /app/data/cgu_lakehouse.db
+      CGU_PDF_DIR: /app/data/pdfs
+    volumes:
+      - ./cgu_lakehouse_data:/app/data
+    networks:
+      - bracc-net
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8200/api/v1/health', timeout=5)"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  frontend:
+    container_name: bracc-frontend
+    build:
+      context: ./frontend
+      args:
+        VITE_PUBLIC_MODE: ${VITE_PUBLIC_MODE:-true}
+    restart: unless-stopped
+    mem_limit: 128m
+    ports:
+      - "0.0.0.0:${BRACC_HTTP_PORT:-3080}:3000"
+    networks:
+      - bracc-net
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  bracc-net:
+    driver: bridge

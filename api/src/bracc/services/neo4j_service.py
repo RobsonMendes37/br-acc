@@ -31,6 +31,16 @@ class CypherLoader:
         cls._cache.clear()
 
 
+DEFAULT_QUERY_PARAMS: dict[str, Any] = {
+    "min_value": None,
+    "max_value": None,
+    "ano": None,
+    "offset": 0,
+    "limit": 500,
+    "partido": None,
+}
+
+
 async def execute_query(
     session: AsyncSession,
     query_name: str,
@@ -39,7 +49,8 @@ async def execute_query(
 ) -> list[Record]:
     """Execute a named .cypher query with parameter binding."""
     cypher = CypherLoader.load(query_name)
-    result = await session.run(cypher, parameters or {}, timeout=timeout)
+    merged_params = {**DEFAULT_QUERY_PARAMS, **(parameters or {})}
+    result = await session.run(cypher, merged_params, timeout=timeout)
     return [record async for record in result]
 
 

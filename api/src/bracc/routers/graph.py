@@ -8,7 +8,14 @@ from bracc.constants import PEP_ROLES
 from bracc.dependencies import get_session
 from bracc.models.entity import SourceAttribution
 from bracc.models.graph import GraphEdge, GraphNode, GraphResponse
-from bracc.services.neo4j_service import execute_query, sanitize_props
+from bracc.routers.entity import (
+    CNPJ_PATTERN,
+    CPF_PATTERN,
+    _clean_identifier,
+    _format_cnpj,
+    _format_cpf,
+)
+from bracc.services.neo4j_service import execute_query, execute_query_single, sanitize_props
 from bracc.services.public_guard import (
     enforce_entity_lookup_enabled,
     enforce_person_access_policy,
@@ -25,11 +32,18 @@ router = APIRouter(prefix="/api/v1/graph", tags=["graph"])
 _GRAPH_PROPS = {
     "name", "razao_social", "cnpj", "cpf", "value", "date",
     "type", "uf", "cargo", "partido",
+    "nome", "id", "valor_final", "valor_estimado", "data_assinatura",
+    "data_publicacao", "modalidade", "objeto", "tipo_sancao", "data_inicio", "data_fim",
+    "municipio", "orgao_nome", "orgao_cnpj", "data_vigencia_inicio", "data_vigencia_fim", "numero_empenho",
 }
 
 _DEFAULT_LABEL_FILTER = "-User|-Investigation|-Annotation|-Tag"
 
 _LABEL_MAP: dict[str, str] = {
+    "fornecedor": "Fornecedor",
+    "contrato": "Contrato",
+    "edital": "Edital",
+    "sancao_ceis": "Sancao_CEIS",
     "person": "Person",
     "company": "Company",
     "contract": "Contract",
@@ -50,20 +64,33 @@ def _is_pep(properties: dict[str, Any]) -> bool:
     return any(keyword in role for keyword in PEP_ROLES)
 
 
+def _format_currency_br(val: float | int) -> str:
+    return f"{float(val):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
 def _extract_label(node: Any, labels: list[str]) -> str:
     props = dict(node)
     entity_type = labels[0].lower() if labels else ""
-    if entity_type == "company":
-        return str(props.get("razao_social", props.get("name", props.get("nome_fantasia", ""))))
+    if entity_type in ("fornecedor", "company"):
+        return str(props.get("nome", props.get("razao_social", props.get("name", props.get("cnpj", "Fornecedor")))))
+    if entity_type in ("contrato", "contract"):
+        val = props.get("valor_final", props.get("value"))
+        val_str = f" - R$ {_format_currency_br(val)}" if isinstance(val, (int, float)) else ""
+        return f"Contrato {props.get('id', '')}{val_str}"
+    if entity_type in ("edital",):
+        obj = props.get("objeto", "")
+        return (obj[:50] + "...") if len(obj) > 50 else (obj or f"Edital {props.get('id', '')}")
+    if entity_type in ("sancao_ceis", "sanction"):
+        return str(props.get("tipo_sancao", f"Sanção {props.get('id', '')}"))
     if entity_type == "finance":
         if props.get("value"):
-            return f"Finance: R$ {props.get('value', 0):,.2f}"
+            return f"Finance: R$ {_format_currency_br(props.get('value', 0))}"
         return str(props.get("type", "Finance"))
     if entity_type == "embargo":
         return str(props.get("description", props.get("uf", "Embargo")))
     if entity_type == "convenio":
         return str(props.get("object", props.get("convenio_id", "Convenio")))
-    return str(props.get("name", str(props.get("id", ""))))
+    return str(props.get("nome", props.get("name", str(props.get("id", "")))))
 
 
 def _slim_props(node_props: dict[str, Any]) -> dict[str, str | float | int | bool | None]:
@@ -104,9 +131,27 @@ async def get_graph(
     enforce_entity_lookup_enabled()
     type_list = [t.strip().lower() for t in entity_types.split(",")] if entity_types else None
 
+    actual_entity_id = entity_id
+    if ":" not in entity_id:
+        clean = _clean_identifier(entity_id)
+        idf = (
+            _format_cpf(clean)
+            if CPF_PATTERN.match(clean)
+            else _format_cnpj(clean)
+            if CNPJ_PATTERN.match(clean)
+            else entity_id
+        )
+        resolved = await execute_query_single(
+            session,
+            "entity_lookup",
+            {"identifier": clean, "identifier_formatted": idf},
+        )
+        if resolved and resolved.get("entity_id"):
+            actual_entity_id = resolved["entity_id"]
+
     # Degree guard: cap depth to 1 for supernodes to prevent explosion
     degree_records = await execute_query(
-        session, "node_degree", {"entity_id": entity_id}, timeout=5,
+        session, "node_degree", {"entity_id": actual_entity_id}, timeout=5,
     )
     if not degree_records:
         raise HTTPException(status_code=404, detail="Entity not found")
@@ -115,7 +160,7 @@ async def get_graph(
     if degree > 500:
         logger.info(
             "Supernode detected (degree=%d) for %s, capping depth to 1",
-            degree, entity_id,
+            degree, actual_entity_id,
         )
         depth = min(depth, 1)
 
@@ -124,7 +169,7 @@ async def get_graph(
     records = await execute_query(
         session,
         "graph_expand",
-        {"entity_id": entity_id, "label_filter": label_filter, "depth": depth},
+        {"entity_id": actual_entity_id, "label_filter": label_filter, "depth": depth},
         timeout=5,
     )
 
@@ -160,6 +205,7 @@ async def get_graph(
         doc_id = (
             props.get("cpf")
             or props.get("cnpj")
+            or props.get("id")
             or props.get("contract_id")
             or props.get("sanction_id")
             or props.get("amendment_id")

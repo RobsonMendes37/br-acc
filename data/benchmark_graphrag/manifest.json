@@ -1,0 +1,14 @@
+{
+  "created_at_utc": "2026-11-26T06:31:41.129223+00:00",
+  "seed": 42,
+  "synthetic_demo": false,
+  "total_entities": 40,
+  "strata_counts": {
+    "CRITICO_SANCIONADO": 10,
+    "ALVO_CGU_NO_GRAFO": 10,
+    "ALTO_MEDIO_ESTRUTURAL": 10,
+    "CONTROLE_BAIXO_RISCO": 10
+  },
+  "sample_file": "/media/robson/Secundario LINUX/Robson linux Secundario/Arquivos-Linux/Faculdade/TCC/br-acc/data/benchmark_graphrag/sample_40_subgraphs.jsonl",
+  "sha256": "7cbf0e2a5e718aca1a57c479f0cc38899554e342b750e902249d84dfcd4e65ca"
+}

@@ -1,0 +1,7 @@
+# Development override: serve the frontend from a host-side build for fast iteration.
+#   cd frontend && npm run build
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d frontend
+services:
+  frontend:
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro

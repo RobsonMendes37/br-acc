@@ -121,7 +121,7 @@ async def test_public_meta_endpoint(client: AsyncClient) -> None:
         response = await client.get("/api/v1/public/meta")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["product"] == "World Transparency Graph"
+    assert payload["product"] == "BR-ACC Audit"
     assert payload["mode"] == "public_safe"
 
 

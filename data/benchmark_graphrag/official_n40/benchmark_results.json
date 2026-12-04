@@ -1,0 +1,85 @@
+{
+  "generated_at_utc": "2026-11-26T09:04:11.943721+00:00",
+  "dry_run_offline": false,
+  "total_entities": 40,
+  "arms": {
+    "graphrag_35_flash_lite": {
+      "n": 40,
+      "taxa_ancoragem_media": 0.9962,
+      "taxa_divergencia_media": 0.0038,
+      "fatos_verificados_medio": 14.0,
+      "fatos_totais_medio": 14.07,
+      "completude_5_secoes": 0.995,
+      "neutralidade_juridica": 1.0,
+      "especificidade_controles": 1.0,
+      "latencia_mediana_s": 8.22,
+      "latencia_p95_s": 30.73,
+      "judge": {
+        "faithfulness": 0.9141,
+        "relevancy_utility": 0.9585,
+        "legal_accuracy": 0.9581,
+        "naturalness": 0.9515
+      }
+    },
+    "graphrag_31_flash_lite": {
+      "n": 40,
+      "taxa_ancoragem_media": 0.9939,
+      "taxa_divergencia_media": 0.0061,
+      "fatos_verificados_medio": 8.18,
+      "fatos_totais_medio": 8.22,
+      "completude_5_secoes": 1.0,
+      "neutralidade_juridica": 1.0,
+      "especificidade_controles": 1.0,
+      "latencia_mediana_s": 6.16,
+      "latencia_p95_s": 128.52,
+      "judge": {
+        "faithfulness": 0.9056,
+        "relevancy_utility": 0.9037,
+        "legal_accuracy": 0.9278,
+        "naturalness": 0.933
+      }
+    },
+    "offline_deterministico": {
+      "n": 40,
+      "taxa_ancoragem_media": 0.9981,
+      "taxa_divergencia_media": 0.0019,
+      "fatos_verificados_medio": 20.9,
+      "fatos_totais_medio": 21.0,
+      "completude_5_secoes": 1.0,
+      "neutralidade_juridica": 1.0,
+      "especificidade_controles": 1.0,
+      "latencia_mediana_s": 0.02,
+      "latencia_p95_s": 0.05,
+      "judge": {
+        "faithfulness": 0.917,
+        "relevancy_utility": 0.8789,
+        "legal_accuracy": 0.9293,
+        "naturalness": 0.8141
+      }
+    },
+    "ablation_sem_subgrafo": {
+      "n": 40,
+      "taxa_ancoragem_media": 0.805,
+      "taxa_divergencia_media": 0.195,
+      "fatos_verificados_medio": 1.12,
+      "fatos_totais_medio": 1.75,
+      "completude_5_secoes": 1.0,
+      "neutralidade_juridica": 1.0,
+      "especificidade_controles": 0.7,
+      "latencia_mediana_s": 9.27,
+      "latencia_p95_s": 13.45,
+      "judge": {
+        "faithfulness": 0.2093,
+        "relevancy_utility": 0.3704,
+        "legal_accuracy": 0.5741,
+        "naturalness": 0.8567
+      }
+    }
+  },
+  "chat_20_turns": {
+    "n_turns": 20,
+    "taxa_ancoragem_media": 0.9853,
+    "abstencao_correta_adversarial": 1.0,
+    "latencia_mediana_s": 5.0
+  }
+}

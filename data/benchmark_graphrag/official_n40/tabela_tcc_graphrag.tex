@@ -1,0 +1,16 @@
+\begin{table}[!htb]
+    \centering
+    \caption[Benchmark quantitativo do módulo GraphRAG.]{Benchmark quantitativo comparativo dos braços avaliados no módulo \textit{GraphRAG}.}
+    \label{tab:benchmark-graphrag}
+    \footnotesize
+    \begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}|>{\centering\arraybackslash}p{1.9cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{1.9cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{1.8cm}}
+    \hline
+    \rowcolor{gray!15}
+    \textbf{Configuração Avaliada} & \textbf{Ancoragem Factual} & \textbf{Seções (5/5)} & \textbf{Neutralidade Jurídica} & \textbf{Fidelidade (Juiz)} & \textbf{Latência Mediana} \\ \hline
+    \textit{GraphRAG} (Gemini 3.5 Flash-Lite) & 99.6\% & 99.5\% & 100.0\% & 91.4\% & 8.22 s \\ \hline
+    \textit{GraphRAG} (Gemini 3.1 Flash-Lite) & 99.4\% & 100.0\% & 100.0\% & 90.6\% & 6.16 s \\ \hline
+    Gerador Determinístico Local (\textit{Offline}) & 99.8\% & 100.0\% & 100.0\% & 91.7\% & 0.02 s \\ \hline
+    Ablação LLM sem Subgrafo (Baseline) & 80.5\% & 100.0\% & 100.0\% & 20.9\% & 9.27 s \\ \hline
+    \end{tabular}
+    \fonte{Elaborado pelo autor.}
+\end{table}

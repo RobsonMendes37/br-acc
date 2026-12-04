@@ -1,0 +1,136 @@
+{
+  "versao": "1.0",
+  "status": "IDENTIFICADA_NAO_IMPLEMENTADA",
+  "origem_empirica": "Mineração de 250 relatórios CGU (v2.2, 576 alvos) + benchmark controlado 50 relatórios (v2.2-top, 67 alvos)",
+  "trilhas": [
+    {
+      "id": "TF_01_SOBREPRECO_UNITARIO_MERCADO_SINAPI",
+      "codigo": "TF-01",
+      "arquivo_cypher": "tf_01_sobrepreco_unitario_mercado_sinapi_pncp.cypher",
+      "titulo": "Sobrepreço Unitário por Item vs. Mediana de Mercado (Painel de Preços / SINAPI)",
+      "status": "IDENTIFICADA_NAO_IMPLEMENTADA",
+      "prevalencia_cgu_v22": "19,8% (114/576 alvos confirmados)",
+      "exemplos_relatorios_cgu": ["#865256", "#860082", "#1546830"],
+      "fundamentacao_legal": "Lei nº 14.133/2021 Art. 23 e Art. 59 IV; Acórdãos TCU nº 2.622/2015 e 1.782/2012-Plenário",
+      "mecanismo_cgu": "Comparação do preço unitário contratado contra mediana histórica de compras públicas similares (Painel de Preços, CATMAT/CATSER, SINAPI/SICRO), detectando editais já nascidos superfaturados.",
+      "fontes_necessarias": [
+        "API PNCP Itens de Contratação (/pncp/v1/orgaos/{cnpj}/compras/{ano}/{seq}/itens)",
+        "Painel de Preços do Governo Federal (CATMAT/CATSER)",
+        "Tabelas de referência SINAPI (Caixa) e SICRO (DNIT)"
+      ],
+      "limitacao_atual_bracc": "O grafo atual armazena apenas valor_estimado e valor_final agregados no edital/contrato, sem decomposição por item unitário padronizado."
+    },
+    {
+      "id": "TF_02_COTACAO_SIMULADA_ORCAMENTO_PREVIO",
+      "codigo": "TF-02",
+      "arquivo_cypher": "tf_02_cotacao_simulada_orcamento_previo.cypher",
+      "titulo": "Conluio e Simulação na Pesquisa Prévia de Preços / Orçamentos de Referência",
+      "status": "IDENTIFICADA_NAO_IMPLEMENTADA",
+      "prevalencia_cgu_v22": "16,0% (92/576 alvos confirmados)",
+      "exemplos_relatorios_cgu": ["#2001175", "#1142100", "#1467450"],
+      "fundamentacao_legal": "Lei nº 14.133/2021 Art. 23 §1º e Art. 337-F do Código Penal; Acórdão TCU nº 1.488/2020-Plenário",
+      "mecanismo_cgu": "Empresas consultadas na pesquisa de preço prévia que pertencem ao mesmo grupo societário do vencedor, possuem metadados/modelos idênticos, CNAE incompatível ou atuam simultaneamente como signatárias de ARP e cotadoras.",
+      "fontes_necessarias": [
+        "Documentos de Pesquisa de Preços / ETP anexados no PNCP (JSON/PDF)",
+        "Aresta (Fornecedor)-[:ENVIOU_COTACAO_PREVIA]->(Edital) no Neo4j"
+      ],
+      "limitacao_atual_bracc": "ENVIOU_PROPOSTA cobre apenas propostas formais da sessão pública, não cotações da fase interna (pesquisa de preços)."
+    },
+    {
+      "id": "TF_03_PAGAMENTO_SEM_LASTRO_NFE_MEDICAO",
+      "codigo": "TF-03",
+      "arquivo_cypher": "tf_03_pagamento_sem_lastro_nfe_medicao.cypher",
+      "titulo": "Pagamentos Sem Lastro Documental, Antecipados ou com Nota Fiscal Inidônea",
+      "status": "IDENTIFICADA_NAO_IMPLEMENTADA",
+      "prevalencia_cgu_v22": "18,8% (108/576 alvos confirmados)",
+      "exemplos_relatorios_cgu": ["#2012274"],
+      "fundamentacao_legal": "Lei nº 4.320/1964 Arts. 62 e 63 (liquidação regular da despesa); Lei nº 8.429/1992 Art. 10",
+      "mecanismo_cgu": "Desembolsos/ordens bancárias em favor da contratada sem nota fiscal válida, sem atesto de recebimento ou sem comprovação física da contraprestação.",
+      "fontes_necessarias": [
+        "Base de Notas Fiscais Eletrônicas (NF-e / Portal da Fazenda / Comprasnet Contratos)",
+        "Fluxo Empenho -> Liquidação -> Pagamento (SIAFI / SICONFI)"
+      ],
+      "limitacao_atual_bracc": "O grafo ingere contratos celebrados (valor comprometido), sem granularidade de liquidação, notas fiscais e boletins de medição."
+    },
+    {
+      "id": "TF_04_INEXECUCAO_PARALISACAO_OBRA_TRANSFEREGOV",
+      "codigo": "TF-04",
+      "arquivo_cypher": "tf_04_inexecucao_paralisacao_obra_transferegov.cypher",
+      "titulo": "Inexecução Contratual e Descompasso Físico-Financeiro de Obras",
+      "status": "IDENTIFICADA_NAO_IMPLEMENTADA",
+      "prevalencia_cgu_v22": "8,7% (50/576 alvos confirmados)",
+      "exemplos_relatorios_cgu": ["#1811701"],
+      "fundamentacao_legal": "Lei nº 14.133/2021 Arts. 137 e 155; Acórdão TCU nº 1.793/2011-Plenário",
+      "mecanismo_cgu": "Obras paralisadas, abandonadas ou rescindidas após liberação de parcela majoritária do orçamento.",
+      "fontes_necessarias": [
+        "API Obrasgov.br e Painel de Obras Paralisadas do TCU/FNDE (SIMEC)",
+        "Módulo de Execução Física e Medições do Transferegov.br"
+      ],
+      "limitacao_atual_bracc": "Ausência de propriedade percentual_execucao_fisica nos nós (:Contrato) e (:Convenio)."
+    },
+    {
+      "id": "TF_05_CLAUSULAS_RESTRITIVAS_ATAS_NLP",
+      "codigo": "TF-05",
+      "arquivo_cypher": "tf_05_clausulas_restritivas_atas_habilitacao_nlp.cypher",
+      "titulo": "Direcionamento por Cláusulas Restritivas de Edital e Desclassificações em Ata (Estilo ALICE/CGU)",
+      "status": "IDENTIFICADA_NAO_IMPLEMENTADA",
+      "prevalencia_cgu_v22": "24,8% (143/576 alvos confirmados)",
+      "exemplos_relatorios_cgu": ["#1809376", "#1511381"],
+      "fundamentacao_legal": "Lei nº 14.133/2021 Art. 9º I e Art. 67; Acórdão TCU nº 1.540/2020-Plenário",
+      "mecanismo_cgu": "Exigência de marca sem justificativa, atestados desproporcionais, índices contábeis restritivos ou desclassificação sumária de propostas mais baratas nas atas de julgamento.",
+      "fontes_necessarias": [
+        "Download em massa dos PDFs de Editais e Atas de Pregão via PNCP/Compras.gov",
+        "Pipeline NLP/LLM extraindo cláusulas restritivas para propriedades em (:Edital)"
+      ],
+      "limitacao_atual_bracc": "Propriedade objeto em (:Edital) contém apenas resumo textual curto, sem extração das cláusulas internas de habilitação e atas."
+    },
+    {
+      "id": "TF_06_CONTRATACOES_MUNICIPAIS_TCE_QUERIDO_DIARIO",
+      "codigo": "TF-06",
+      "arquivo_cypher": "tf_06_contratacoes_municipais_tce_querido_diario.cypher",
+      "titulo": "Integração de Licitações e Contratos Municipais (TCEs Estaduais + PNCP Municipal + Querido Diário)",
+      "status": "IDENTIFICADA_NAO_IMPLEMENTADA",
+      "prevalencia_cgu_v22": "43,3% dos alvos CGU ausentes do grafo federal (29/67 no v2.2-top)",
+      "exemplos_relatorios_cgu": ["#1526242", "#1142100", "#1467450"],
+      "fundamentacao_legal": "CF/88 Arts. 70-75; Lei Complementar nº 131/2009; Lei nº 14.133/2021 Art. 174 (PNCP)",
+      "mecanismo_cgu": "Auditagem de prefeituras executando recursos descentralizados da União (FNS/FNDE/Convênios) com fornecedores exclusivamente locais.",
+      "fontes_necessarias": [
+        "Ingestão completa do PNCP para esfera municipal (esferaId = 'M')",
+        "APIs abertas de TCEs (TCE-SP Audesp, TCE-MG SICOM, TCE-PR, TCE-PE Tome Conta, TCE-CE)",
+        "Extração NER via API Querido Diário (OKBR) para diários oficiais municipais"
+      ],
+      "limitacao_atual_bracc": "Os conectores municipais (MunicipalContract/MunicipalBid) ainda não foram povoados na carga completa do Neo4j."
+    },
+    {
+      "id": "TF_07_SUBCONTRATACAO_ILEGAL_CADEIA_PAGAMENTOS",
+      "codigo": "TF-07",
+      "arquivo_cypher": "tf_07_subcontratacao_ilegal_cadeia_pagamentos.cypher",
+      "titulo": "Subcontratação Integral ou Quarteirização para Empresa Inidônea",
+      "status": "IDENTIFICADA_NAO_IMPLEMENTADA",
+      "prevalencia_cgu_v22": "3,8% (22/576 alvos confirmados)",
+      "exemplos_relatorios_cgu": ["#1780112"],
+      "fundamentacao_legal": "Lei nº 14.133/2021 Art. 122 §3º; Acórdão TCU nº 1.998/2017-Plenário",
+      "mecanismo_cgu": "Vencedora transfere integralmente a execução para subcontratada sem autorização editalícia ou vinculada a empresa impedida/sancionada.",
+      "fontes_necessarias": [
+        "Relações B2B de subcontratação e notas fiscais entre contratada principal e subcontratadas"
+      ],
+      "limitacao_atual_bracc": "Ausência da aresta (:Fornecedor)-[:SUBCONTRATOU]->(:Fornecedor) nas fontes abertas atuais."
+    },
+    {
+      "id": "TF_08_NEPOTISMO_GESTORES_MUNICIPAIS_OSC",
+      "codigo": "TF-08",
+      "arquivo_cypher": "tf_08_nepotismo_parentesco_gestores_municipais_osc.cypher",
+      "titulo": "Nepotismo e Conflito de Interesses com Gestores Municipais e Dirigentes de OSCs",
+      "status": "IDENTIFICADA_NAO_IMPLEMENTADA",
+      "prevalencia_cgu_v22": "6,9% (40/576 alvos confirmados)",
+      "exemplos_relatorios_cgu": ["#2018452"],
+      "fundamentacao_legal": "Súmula Vinculante nº 13 do STF; Lei nº 13.019/2014 Art. 5º (MROSC); CF/88 Art. 37",
+      "mecanismo_cgu": "Contratos ou Termos de Fomento beneficiando parentes de prefeitos, secretários municipais, pregoeiros ou dirigentes de entidades do terceiro setor.",
+      "fontes_necessarias": [
+        "Folhas municipais de servidores e agentes políticos locais (SAGRES/TCEs)",
+        "Base de dirigentes de OSCs / Termos de Fomento do Transferegov (MROSC)"
+      ],
+      "limitacao_atual_bracc": "O grafo atual cobre servidores federais (SIAPE) e candidatos/doadores TSE, mas não servidores comissionados municipais nem dirigentes não-QSA de entidades sem fins lucrativos."
+    }
+  ]
+}

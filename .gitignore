@@ -32,6 +32,24 @@ frontend/dist/
 neo4j/data/
 neo4j/logs/
 neo4j/plugins/
+infra/neo4j/data/
+infra/neo4j/data-*/
+infra/neo4j/logs/
+
+# Local secrets (Google service-account keys)
+chave-google-*.json
+sixth-grammar-*.json
+*-service-account*.json
+config/credentials/
+
+# Local logs
+*.log
+logs/
+
+# Bootstrap (./start.sh) state and downloaded data bundles
+.bracc/
+data/bundles/
+api/data/snapshots-*/
 
 # Docker
 docker-compose.override.yml
@@ -94,3 +112,25 @@ data/tse/
 CLAUDE.md
 AGENTS.md
 AGENTS*.md
+.agent/
+planos_execucao_bracc/
+RobsonTCC/
+unicamp-mestrado/
+api/data/cgu_reports/raw/
+*.dump
+deploy_oracle_vm/*.tar.gz
+
+# Runtime snapshots, caches, and local audit logs (keep frozen ML model JSON)
+api/data/snapshots/
+api/data/logs/
+
+# Raw ETL downloaded datasets & PII enrichment outputs (130MB+ PNCP / TSE)
+etl/data/
+
+# Root-owned Docker Neo4j import mount
+infra/neo4j/import/
+
+# Archived pre-rewrite frontend (superseded by frontend/)
+frontend-legacy/
+
+

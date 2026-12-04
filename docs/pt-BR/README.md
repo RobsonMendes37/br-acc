@@ -1,10 +1,10 @@
-# br/acc open graph
+# BR-ACC Audit
 
 [![WTG Header](../brand/bracc-header.jpg)](../brand/bracc-header.jpg)
 
 [English](../../README.md) | [Portugues](README.md)
 
-**Infraestrutura open-source em grafo que cruza bases publicas brasileiras para gerar inteligencia acionavel para melhoria civica.**
+**BR-ACC Audit** — Plataforma de auditoria pública contínua construída como evolução e extensão da infraestrutura open-source **br/acc**, integrando grafo de conhecimento no Neo4j, 90 trilhas normativas de auditoria (Lei nº 14.133/2021), priorização híbrida explicável, cruzamento com relatórios da CGU e geração de pareceres via GraphRAG ancorado.
 
 [![CI](https://github.com/brunoclz/br-acc/actions/workflows/ci.yml/badge.svg)](https://github.com/brunoclz/br-acc/actions/workflows/ci.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)

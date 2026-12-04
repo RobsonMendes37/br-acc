@@ -55,7 +55,7 @@ async def public_meta(
     record = await execute_query_single(session, "meta_stats", {})
     summary = source_registry_summary(load_source_registry())
     return {
-        "product": "World Transparency Graph",
+        "product": "BR-ACC Audit",
         "mode": "public_safe",
         "total_nodes": record["total_nodes"] if record else 0,
         "total_relationships": record["total_relationships"] if record else 0,

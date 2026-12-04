@@ -1,3 +1,13 @@
+// ==============================================================================
+// TCC BR-ACC | Padrão Estrutural Público — Recebimento ou Contratação Sob Embargo Ambiental
+// Terminologia Jurídica: Lei 14.133/21 Arts. 5º e 11, IV • Desenvolvimento Sustentável
+// Fundamentação Legal Verificada: Lei nº 14.133/2021, Arts. 5º, 11, IV e 68 (Critérios socioambientais e probidade); CF/88, Art. 225.
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+// Jurisprudência / Referência Técnica Verificada: Referencial TCU de Combate à Fraude e à Corrupção (2018): A contratação pública de pessoa jurídica sob embargo ambiental vigente demanda verificação de conformidade socioambiental.
+//   - Fonte oficial: https://portal.tcu.gov.br/referencial-de-combate-a-fraude-e-a-corrupcao/
+// Descrição Operacional do Filtro: Verifica contratos celebrados por empresa que possui registro ativo de embargo (`Embargo`) anterior ao contrato.
+// ==============================================================================
 MATCH (c:Company)
 WHERE elementId(c) = $company_id
    OR c.cnpj = $company_identifier

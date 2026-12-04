@@ -83,7 +83,11 @@ class TestExecuteQuery:
 
         try:
             records = await execute_query(session, "test", {"key": "value"})
-            session.run.assert_called_once_with("MATCH (n) RETURN n", {"key": "value"}, timeout=15)
+            session.run.assert_called_once_with(
+                "MATCH (n) RETURN n",
+                {**mod.DEFAULT_QUERY_PARAMS, "key": "value"},
+                timeout=15,
+            )
             assert records == [mock_record]
         finally:
             mod.QUERIES_DIR = original

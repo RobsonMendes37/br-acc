@@ -1,0 +1,30 @@
+# Trilhas Futuras Identificadas a Partir dos Relatórios da CGU (Trabalhos Futuros)
+
+Esta pasta documenta **8 tipologias/trilhas de auditoria claramente identificadas nos relatórios oficiais da Controladoria-Geral da União (CGU)** que ainda **não podem ser executadas automaticamente apenas com as bases federais atualmente ingeridas no grafo Neo4j do BR-ACC**, permanecendo isoladas do motor ativo (`CATEGORY_QUERY_MAP`) para não quebrar snapshots nem gerar falsos negativos silenciosos.
+
+## 1. Fundamentação Empírica (CGU Audit Lakehouse `v2.2` / `v2.2-top`)
+
+A mineração estruturada de **250 relatórios CGU (`576` entidades confirmadas no prompt `v2.2`)** e o benchmark controlado de **50 relatórios com modelos Top (`67` empresas únicas confirmadas no `v2.2-top`)** demonstraram objetivamente dois limites estruturais das bases federais abertas (`Portal da Transparência`, `PNCP Federal`, `Receita Federal/QSA`, `TSE`, `CEIS/CNEP/CEPIM`):
+
+1. **Ponto Cego Municipal (`43,3%` / `29 de 67` alvos do `v2.2-top`)**: Quase metade das empresas confirmadamente punidas/envolvidas em irregularidades nos relatórios da CGU são fornecedores locais contratados por prefeituras com recursos de transferências (FNS, FNDE, PNAE, convênios), cujas licitações não constam nos contratos federais do Portal da Transparência — hoje coberto operacionalmente pela integração com a API do **CGU Audit Lakehouse**.
+2. **Irregularidades de Execução e Documentação Interna**: Mesmo entre empresas com contratos federais, parte relevante das constatações da CGU depende de documentos internos de processo licitatório, preços unitários de referência ou fiscalização *in loco*:
+   - **Sobrepreço Unitário vs. Referência de Mercado/SINAPI** (`19,8%` dos alvos `v2.2`; ex.: CGU `#865256`, `#860082`, `#1546830`)
+   - **Pagamento sem Lastro / Nota Fiscal sem Entrega** (`18,8%` dos alvos `v2.2`; ex.: CGU `#2012274`)
+   - **Cotação Prévia Simulada / Conluio em Orçamento de Referência** (`16,0%` dos alvos `v2.2`; ex.: CGU `#2001175`, `#1142100`, `#1467450`)
+   - **Cláusulas Restritivas e Desclassificação Indevida em Ata (NLP)** (`24,8%` dos alvos `v2.2`; ex.: CGU `#1809376`, `#1511381`)
+   - **Inexecução ou Paralisação de Obra** (`8,7%` dos alvos `v2.2`; ex.: CGU `#1811701`)
+   - **Nepotismo / Conflito de Interesses com Gestores Municipais e OSCs** (`6,9%` dos alvos `v2.2`; ex.: CGU `#2018452`)
+   - **Subcontratação Integral / Quarteirização Ilegal** (`3,8%` dos alvos `v2.2`)
+
+## 2. Inventário das Trilhas Futuras (`GET /api/v1/tcc/trilhas-futuras`)
+
+| Código | Arquivo Blueprint | Padrão CGU | Prevalência CGU (`v2.2`) | Fonte / Dado Faltante para ETL |
+| :--- | :--- | :--- | ---: | :--- |
+| `TF-01` | [tf_01_sobrepreco_unitario_mercado_sinapi_pncp.cypher](file:///media/robson/Secundario%20LINUX/Robson%20linux%20Secundario/Arquivos-Linux/Faculdade/TCC/br-acc/api/src/bracc/queries/trilhas_futuras/tf_01_sobrepreco_unitario_mercado_sinapi_pncp.cypher) | Sobrepreço unitário vs. mediana CATMAT/SINAPI/Painel de Preços | `19,8%` (`114/576`) | Itens unitários PNCP (`/itens`), Painel de Preços e tabelas SINAPI/SICRO |
+| `TF-02` | [tf_02_cotacao_simulada_orcamento_previo.cypher](file:///media/robson/Secundario%20LINUX/Robson%20linux%20Secundario/Arquivos-Linux/Faculdade/TCC/br-acc/api/src/bracc/queries/trilhas_futuras/tf_02_cotacao_simulada_orcamento_previo.cypher) | Cotação simulada na fase interna e signatário de ARP cotando | `16,0%` (`92/576`) | Pesquisas de preço pré-edital e arquivos JSON/PDF de orçamentos no PNCP |
+| `TF-03` | [tf_03_pagamento_sem_lastro_nfe_medicao.cypher](file:///media/robson/Secundario%20LINUX/Robson%20linux%20Secundario/Arquivos-Linux/Faculdade/TCC/br-acc/api/src/bracc/queries/trilhas_futuras/tf_03_pagamento_sem_lastro_nfe_medicao.cypher) | Pagamento sem lastro, antecipado ou sem comprovação de entrega | `18,8%` (`108/576`) | Ordens bancárias SIAFI/SICONFI cruzadas com metadados de NF-e e boletins de medição |
+| `TF-04` | [tf_04_inexecucao_paralisacao_obra_transferegov.cypher](file:///media/robson/Secundario%20LINUX/Robson%20linux%20Secundario/Arquivos-Linux/Faculdade/TCC/br-acc/api/src/bracc/queries/trilhas_futuras/tf_04_inexecucao_paralisacao_obra_transferegov.cypher) | Descompasso entre execução financeira (>80%) e avanço físico (<40%) | `8,7%` (`50/576`) | APIs Obrasgov.br, Transferegov e SIMEC (vistorias e percentual físico) |
+| `TF-05` | [tf_05_clausulas_restritivas_atas_habilitacao_nlp.cypher](file:///media/robson/Secundario%20LINUX/Robson%20linux%20Secundario/Arquivos-Linux/Faculdade/TCC/br-acc/api/src/bracc/queries/trilhas_futuras/tf_05_clausulas_restritivas_atas_habilitacao_nlp.cypher) | Cláusulas restritivas de marca/território e desclassificações em ata | `24,8%` (`143/576`) | Extração NLP/LLM de editais PDF e atas de julgamento (modelo ALICE/CGU) |
+| `TF-06` | [tf_06_contratacoes_municipais_tce_querido_diario.cypher](file:///media/robson/Secundario%20LINUX/Robson%20linux%20Secundario/Arquivos-Linux/Faculdade/TCC/br-acc/api/src/bracc/queries/trilhas_futuras/tf_06_contratacoes_municipais_tce_querido_diario.cypher) | Contratações municipais invisíveis nas bases federais (`43,3%` alvos) | `43,3%` cobertura | PNCP municipal completo (`esferaId=M`), portais TCE estaduais e Querido Diário |
+| `TF-07` | [tf_07_subcontratacao_ilegal_cadeia_pagamentos.cypher](file:///media/robson/Secundario%20LINUX/Robson%20linux%20Secundario/Arquivos-Linux/Faculdade/TCC/br-acc/api/src/bracc/queries/trilhas_futuras/tf_07_subcontratacao_ilegal_cadeia_pagamentos.cypher) | Subcontratação integral para terceiros ou empresas impedidas no CEIS | `3,8%` (`22/576`) | Notas fiscais eletrônicas de subempreitada e aditivos/sub-rogação contratual |
+| `TF-08` | [tf_08_nepotismo_parentesco_gestores_municipais_osc.cypher](file:///media/robson/Secundario%20LINUX/Robson%20linux%20Secundario/Arquivos-Linux/Faculdade/TCC/br-acc/api/src/bracc/queries/trilhas_futuras/tf_08_nepotismo_parentesco_gestores_municipais_osc.cypher) | Conflito de interesses entre prefeitos/secretários/OSCs e sócios | `6,9%` (`40/576`) | Folhas municipais (SAGRES/TCEs) + dirigentes de OSCs no Transferegov/MROSC |

@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     rate_limit_anon: str = "60/minute"
     rate_limit_auth: str = "300/minute"
     invite_code: str = ""
+    # First-boot admin account (created once on startup if both are set)
+    admin_email: str = ""
+    admin_password: str = ""
     cors_origins: str = "http://localhost:3000"
     auth_cookie_name: str = "bracc_session"
     auth_cookie_secure: bool = False
@@ -50,7 +53,36 @@ class Settings(BaseSettings):
     pattern_min_recurrence: int = Field(default=2, ge=1)
     pattern_min_discrepancy_ratio: float = Field(default=0.30, ge=0, le=1)
 
-    model_config = {"env_prefix": "", "env_file": ".env"}
+    # Gemini AI Auditor Virtual
+    gemini_api_key: str | None = None
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_timeout_seconds: float = 90.0
+    gemini_temperature: float = 0.2
+    gemini_max_output_tokens: int = 4096
+    llm_gateway_url: str = ""
+    graphrag_audit_log_path: str = "data/logs/graphrag_audit.jsonl"
+
+    # Integração Lakehouse CGU Open-Source
+    cgu_lakehouse_url: str = "http://172.19.0.1:8200"
+    cgu_lakehouse_timeout_seconds: float = 3.0
+
+    # Chaves de Controle e Limites de Outlier Extremo (Bilhão a Trilhão)
+    outlier_filter_enabled: bool = True
+    outlier_threshold_level: Literal["1B", "10B", "100B", "1T", "OFF"] = "1B"
+
+    @property
+    def outlier_threshold_value(self) -> float | None:
+        if not self.outlier_filter_enabled or self.outlier_threshold_level == "OFF":
+            return None
+        mapping = {
+            "1B": 1_000_000_000.0,
+            "10B": 10_000_000_000.0,
+            "100B": 100_000_000_000.0,
+            "1T": 1_000_000_000_000.0,
+        }
+        return mapping.get(self.outlier_threshold_level, 1_000_000_000.0)
+
+    model_config = {"env_prefix": "", "env_file": ".env", "extra": "ignore"}
 
 
 settings = Settings()

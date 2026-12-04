@@ -1,3 +1,14 @@
+// ==============================================================================
+// TCC BR-ACC | Padrão Estrutural Público — Fracionamento Abaixo do Limiar de Dispensa
+// Terminologia Jurídica: Lei 14.133/21 Art. 75, § 1º • Lei 8.666/93 Art. 23, § 5º • Fracionamento
+// Fundamentação Legal Verificada: Lei nº 14.133/2021, Art. 75, I, II e § 1º; Lei nº 8.666/1993, Art. 23, § 5º (Vedação ao fracionamento).
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/leis/l8666cons.htm
+// Jurisprudência / Referência Técnica Verificada: Acórdão TCU nº 4.509/2020-1ª Câmara e Acórdão TCU nº 3.153/2011-Plenário: Múltiplos contratos de mesmo objeto abaixo do teto de dispensa cujo somatório ultrapassa a alçada configuram fracionamento.
+//   - Fonte oficial: https://pesquisa.apps.tcu.gov.br/documento/jurisprudencia-selecionada/JURISPRUDENCIA-SELECIONADA-88816
+//   - Fonte oficial: https://pesquisa.apps.tcu.gov.br/documento/jurisprudencia-selecionada/JURISPRUDENCIA-SELECIONADA-18260
+// Descrição Operacional do Filtro: Agrupa contratos individuais abaixo do limiar `$pattern_split_threshold_value` para aferir somatório no mesmo órgão e objeto.
+// ==============================================================================
 MATCH (c:Company)
 WHERE elementId(c) = $company_id
    OR c.cnpj = $company_identifier

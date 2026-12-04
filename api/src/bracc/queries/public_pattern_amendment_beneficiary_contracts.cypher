@@ -1,3 +1,15 @@
+// ==============================================================================
+// TCC BR-ACC | Padrão Estrutural Público — Empresa Beneficiária de Emendas Parlamentares
+// Terminologia Jurídica: CF/88 Art. 166 • STF ADPF nº 854 • Rastreabilidade de Emendas
+// Fundamentação Legal Verificada: CF/88, Art. 166 (Emendas parlamentares); STF ADPF nº 854/DF; Lei nº 14.133/2021, Art. 5º.
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+//   - Fonte oficial: https://portal.stf.jus.br/processos/detalhe.asp?incidente=6198856
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+// Jurisprudência / Referência Técnica Verificada: Acórdão TCU nº 2.485/2022-Plenário e STF ADPF nº 854: Os recursos provenientes de emendas parlamentares submetem-se integralmente ao dever constitucional de transparência e rastreabilidade.
+//   - Fonte oficial: https://pesquisa.apps.tcu.gov.br/documento/jurisprudencia-selecionada/JURISPRUDENCIA-SELECIONADA-142825
+//   - Fonte oficial: https://portal.stf.jus.br/processos/detalhe.asp?incidente=6198856
+// Descrição Operacional do Filtro: Agrega contratos e emendas parlamentares associadas a uma empresa específica no subgrafo de padrões públicos (`Company`/`Contract`/`Amendment`).
+// ==============================================================================
 MATCH (c:Company)
 WHERE elementId(c) = $company_id
    OR c.cnpj = $company_identifier

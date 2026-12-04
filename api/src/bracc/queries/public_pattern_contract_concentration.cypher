@@ -1,3 +1,14 @@
+// ==============================================================================
+// TCC BR-ACC | Padrão Estrutural Público — Concentração Contratual por Órgão
+// Terminologia Jurídica: CF/88 Art. 37 • Lei 14.133/21 Arts. 5º e 11 • Concentração em Órgão
+// Fundamentação Legal Verificada: CF/88, Art. 37, caput; Lei nº 14.133/2021, Arts. 5º e 11 (Impessoalidade e competitividade).
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+// Jurisprudência / Referência Técnica Verificada: Acórdão TCU nº 2.622/2015-Plenário e Guia OCP Red Flags (2024): A participação dominante de único fornecedor no orçamento contratado por órgão sinaliza baixa contestabilidade competitiva.
+//   - Fonte oficial: https://pesquisa.apps.tcu.gov.br/documento/acordao-completo/2622/2015/Plen%C3%A1rio
+//   - Fonte oficial: https://www.open-contracting.org/resources/red-flags-for-integrity-giving-the-green-light-to-open-data-solutions/
+// Descrição Operacional do Filtro: Calcula a razão entre o total contratado pela empresa no órgão e o volume total contratado pelo órgão no catálogo público.
+// ==============================================================================
 MATCH (c:Company)
 WHERE elementId(c) = $company_id
    OR c.cnpj = $company_identifier

@@ -14,13 +14,22 @@ if ! command -v openssl &> /dev/null; then
     exit 1
 fi
 
-if [ -f "$ENV_FILE" ]; then
+FORCE=false
+if [[ "${1:-}" =~ ^(-y|--yes)$ ]]; then
+    FORCE=true
+fi
+
+if [ -f "$ENV_FILE" ] && [ "$FORCE" = false ]; then
     echo "⚠️  $ENV_FILE already exists."
-    # Use /dev/tty to ensure input comes from user even inside make
-    read -p "Do you want to overwrite it? (y/N) " -n 1 -r < /dev/tty
-    echo
-    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-        echo "Aborted."
+    if [ -t 0 ]; then
+        read -p "Do you want to overwrite it? (y/N) " -n 1 -r
+        echo
+        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+            echo "Aborted."
+            exit 1
+        fi
+    else
+        echo "Non-interactive shell and .env exists. Use -y to overwrite. Aborted."
         exit 1
     fi
 fi

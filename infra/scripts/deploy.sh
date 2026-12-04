@@ -26,7 +26,7 @@ DOMAIN="${DOMAIN:-localhost}"
 
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
 
-log "Deploying BR-ACC..."
+log "Deploying BR-ACC Audit..."
 
 cd "$DEPLOY_DIR"
 

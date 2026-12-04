@@ -1,0 +1,217 @@
+{
+  "versao": "1.0.0",
+  "data_emissao": "2026-10-08",
+  "descricao": "Catálogo Oficial de Isenções Institucionais e Falsos Positivos Estruturais do BR-ACC Audit",
+  "fundamentacao_geral": "Lei Federal nº 14.133/2021 (Arts. 74 e 75), Lei nº 13.303/2016 e Jurisprudência do TCU",
+  "categorias": [
+    {
+      "id": "BANCOS_PUBLICOS_E_CONVENIOS",
+      "nome": "Bancos Públicos Federais e Estaduais (Operações Centralizadas e Convênios)",
+      "fundamentacao_legal": "Operações centralizadas de folha de pagamento, FGTS, contas judiciais e programas habitacionais federais compulsórios (Dec. 11.871/23 e Resoluções BACEN)",
+      "cnpjs_raiz_8_digitos": [
+        "00360305",
+        "00000000",
+        "07237373",
+        "04902979",
+        "92702067",
+        "92816560"
+      ],
+      "padrao_regex": "caixa economica|banco do brasil|banco do nordeste|banco da amazonia|banrisul|brde",
+      "exemplos": [
+        "Caixa Econômica Federal",
+        "Banco do Brasil S.A.",
+        "Banco do Nordeste do Brasil",
+        "Banco da Amazônia",
+        "Banco do Estado do Rio Grande do Sul (Banrisul)"
+      ]
+    },
+    {
+      "id": "ESTATAIS_TI_PROCESSAMENTO",
+      "nome": "Empresas Públicas e Sociedades de Economia Mista de TI e Processamento de Dados",
+      "fundamentacao_legal": "Art. 75, inciso IX da Lei nº 14.133/2021 (Contratação in-house de órgão/entidade criada para fim específico) c/c Lei nº 13.303/2016",
+      "cnpjs_raiz_8_digitos": [
+        "33683111",
+        "42498600",
+        "62577929",
+        "87922241",
+        "42498700",
+        "76683345",
+        "13426723",
+        "04312635",
+        "43376680"
+      ],
+      "padrao_regex": "serpro|dataprev|prodesp|procergs|proderj|celepar|prodeb|prodam",
+      "exemplos": [
+        "SERPRO - Serviço Federal de Processamento de Dados",
+        "DATAPREV - Empresa de Tecnologia e Informações da Previdência Social",
+        "PRODESP - Companhia de Processamento de Dados do Estado de São Paulo",
+        "PROCERGS - Centro de Tecnologia da Informação e Comunicação do RS",
+        "CELEPAR - Tecnologia da Informação e Comunicação do Paraná"
+      ]
+    },
+    {
+      "id": "FUNDACOES_APOIO_PESQUISA",
+      "nome": "Fundações de Apoio a Universidades Federais e ICTs",
+      "fundamentacao_legal": "Art. 75, inciso XV da Lei nº 14.133/2021 c/c Lei nº 8.958/1994 (Desenvolvimento institucional, ensino, pesquisa e extensão)",
+      "cnpjs_raiz_8_digitos": [
+        "37116704",
+        "00799205",
+        "07501328",
+        "02852277",
+        "02980103",
+        "14645162",
+        "03049886",
+        "02329692",
+        "02385669",
+        "03703102",
+        "03438229",
+        "72060999",
+        "83477547",
+        "74704008",
+        "18720938",
+        "43708379",
+        "49607336",
+        "33641663",
+        "43647973"
+      ],
+      "padrao_regex": "finatec|funda[çc][aã]o|fiotec|fadex|funcern|fest|fapex|fadema|coppetec|fundep|fapeu|faurgs|fgv|fipe",
+      "exemplos": [
+        "FINATEC - Fundação de Empreendimentos Científicos e Tecnológicos (UnB)",
+        "FAP / FUNARBE - Fundação de Apoio à Pesquisa (UFV)",
+        "FADEX - Fundação Cultural e de Fomento à Pesquisa (UFPI)",
+        "FUNCERN - Fundação de Apoio à Educação e Desenvolvimento Tecnológico (IFRN)",
+        "FIOTEC - Fundação para o Desenvolvimento Científico e Tecnológico em Saúde (Fiocruz)",
+        "COPPETEC - Fundação Coordenação de Projetos (UFRJ)"
+      ]
+    },
+    {
+      "id": "LABORATORIOS_PUBLICOS_MEDICAMENTOS",
+      "nome": "Laboratórios Farmacêuticos Oficiais Públicos",
+      "fundamentacao_legal": "Art. 75, inciso XII da Lei nº 14.133/2021 (Aquisição de medicamentos/vacinas produzidos por laboratórios públicos oficiais)",
+      "cnpjs_raiz_8_digitos": [
+        "10877926",
+        "17503475",
+        "33781055",
+        "61821344",
+        "61189445",
+        "43643758",
+        "29415395",
+        "12248987",
+        "77964393",
+        "01258680"
+      ],
+      "padrao_regex": "lafepe|funed|fiocruz|butantan|furp|vital brazil|lifal|tecpar|iquego|farmanguinhos|bio-manguinhos",
+      "exemplos": [
+        "LAFEPE - Laboratório Farmacêutico do Estado de Pernambuco",
+        "FUNED - Fundação Ezequiel Dias (MG)",
+        "FIOCRUZ - Fundação Oswaldo Cruz (Bio-Manguinhos / Farmanguinhos)",
+        "Instituto Butantan (SP)",
+        "FURP - Fundação para o Remédio Popular (SP)"
+      ]
+    },
+    {
+      "id": "DISTRIBUIDORAS_ENERGIA_ELETRICA",
+      "nome": "Concessionárias de Distribuição de Energia Elétrica (Monopólio Natural ANEEL)",
+      "fundamentacao_legal": "Art. 74, inciso I da Lei nº 14.133/2021 (Inexigibilidade de licitação por inviabilidade de competição decorrente de monopólio geográfico regulado)",
+      "cnpjs_raiz_8_digitos": [
+        "60444437",
+        "04895728",
+        "08324196",
+        "02328280",
+        "17155730",
+        "06981180",
+        "15413826",
+        "33249046",
+        "76483813",
+        "02429144",
+        "33050071",
+        "61695227",
+        "07047251",
+        "00070698",
+        "02016440",
+        "92790286",
+        "02302101",
+        "28152650",
+        "00864214"
+      ],
+      "padrao_regex": "light serv|equatorial|cosern|elektro|cemig|copel|cpfl|enel|neoenergia|rge|ceee|edp|energisa",
+      "exemplos": [
+        "LIGHT Serviços de Eletricidade S.A.",
+        "Equatorial Pará Distribuidora de Energia S.A.",
+        "Companhia Energética do Rio Grande do Norte (COSERN)",
+        "Elektro Redes S.A.",
+        "Companhia Energética de Minas Gerais (CEMIG)",
+        "Companhia Paranaense de Energia (COPEL)"
+      ]
+    },
+    {
+      "id": "CONCESSIONARIAS_SANEAMENTO_AGUA",
+      "nome": "Concessionárias Públicas de Água e Saneamento Básico (Monopólio Territorial)",
+      "fundamentacao_legal": "Art. 74, inciso I da Lei nº 14.133/2021 (Inexigibilidade compulsória por titularidade exclusiva de rede de distribuição)",
+      "cnpjs_raiz_8_digitos": [
+        "43776517",
+        "17281106",
+        "76484013",
+        "92802784",
+        "09769035",
+        "13504675",
+        "33352394",
+        "82508433",
+        "07040108",
+        "00080620",
+        "01298145",
+        "27351733"
+      ],
+      "padrao_regex": "sabesp|copasa|sanepar|corsan|compesa|embasa|cedae|casan|cagece|caesb|saneago|cesan",
+      "exemplos": [
+        "SABESP - Companhia de Saneamento Básico do Estado de São Paulo",
+        "COPASA - Companhia de Saneamento de Minas Gerais",
+        "SANEPAR - Companhia de Saneamento do Paraná",
+        "CORSAN - Companhia Riograndense de Saneamento",
+        "COMPESA - Companhia Pernambucana de Saneamento"
+      ]
+    },
+    {
+      "id": "SISTEMA_S_SERVICO_SOCIAL",
+      "nome": "Serviço Social Autônomo (Sistema S)",
+      "fundamentacao_legal": "Art. 75, inciso XIV da Lei nº 14.133/2021 (Contratação direta de instituição que integre o serviço social autônomo)",
+      "cnpjs_raiz_8_digitos": [
+        "03795071",
+        "03795055",
+        "03423588",
+        "03422709",
+        "00517645",
+        "04230166",
+        "73471963",
+        "73472003",
+        "02821217"
+      ],
+      "padrao_regex": "senai|sesi|senac|sesc|sebrae|senar|sest|senat|sescoop|aprendizagem industrial",
+      "exemplos": [
+        "SENAI - Serviço Nacional de Aprendizagem Industrial",
+        "SESI - Serviço Social da Indústria",
+        "SENAC - Serviço Nacional de Aprendizagem Comercial",
+        "SESC - Serviço Social do Comércio",
+        "SEBRAE - Serviço Brasileiro de Apoio às Micro e Pequenas Empresas"
+      ]
+    },
+    {
+      "id": "IMPRENSA_OFICIAL_E_CORREIOS",
+      "nome": "Imprensa Oficial, Publicações Obrigatórias e Monopólio Postal",
+      "fundamentacao_legal": "Art. 75, inciso IX da Lei nº 14.133/2021, Lei nº 6.538/1978 (Monopólio Postal da ECT) e dever de publicação em Diário Oficial",
+      "cnpjs_raiz_8_digitos": [
+        "34028316",
+        "00394494",
+        "48066047",
+        "10921252"
+      ],
+      "padrao_regex": "correios|empresa brasileira de correios|imprensa nacional|diario oficial|imesp|cepe",
+      "exemplos": [
+        "Empresa Brasileira de Correios e Telégrafos (ECT)",
+        "Imprensa Nacional (Diário Oficial da União)",
+        "IMESP - Imprensa Oficial do Estado de São Paulo",
+        "CEPE - Companhia Editora de Pernambuco"
+      ]
+    }
+  ]
+}

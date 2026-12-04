@@ -9,6 +9,7 @@ from bracc.services.auth_service import (
     authenticate_user,
     create_access_token,
     decode_access_token,
+    ensure_admin_user,
     hash_password,
     register_user,
     verify_password,
@@ -140,3 +141,49 @@ async def test_authenticate_user_not_found() -> None:
         session = AsyncMock()
         user = await authenticate_user(session, "nobody@example.com", "password123")
         assert user is None
+
+
+@pytest.mark.anyio
+async def test_ensure_admin_user_creates_when_missing() -> None:
+    created = _mock_record({"id": "admin-uuid", "email": "admin@bracc.local"})
+    with patch(
+        "bracc.services.auth_service.execute_query_single",
+        new_callable=AsyncMock,
+        side_effect=[None, created],
+    ) as mock_query:
+        result = await ensure_admin_user(AsyncMock(), "admin@bracc.local", "s3cret-pass")
+
+    assert result is True
+    assert mock_query.await_count == 2
+    create_call = mock_query.await_args_list[1]
+    assert create_call.args[1] == "user_create"
+    params = create_call.args[2]
+    assert params["email"] == "admin@bracc.local"
+    assert verify_password("s3cret-pass", params["password_hash"])
+
+
+@pytest.mark.anyio
+async def test_ensure_admin_user_keeps_existing_account() -> None:
+    existing = _mock_record({"id": "admin-uuid", "email": "admin@bracc.local"})
+    with patch(
+        "bracc.services.auth_service.execute_query_single",
+        new_callable=AsyncMock,
+        return_value=existing,
+    ) as mock_query:
+        result = await ensure_admin_user(AsyncMock(), "admin@bracc.local", "new-pass")
+
+    assert result is False
+    assert mock_query.await_count == 1
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(("email", "password"), [("", "pass"), ("admin@bracc.local", "")])
+async def test_ensure_admin_user_noop_when_unconfigured(email: str, password: str) -> None:
+    with patch(
+        "bracc.services.auth_service.execute_query_single",
+        new_callable=AsyncMock,
+    ) as mock_query:
+        result = await ensure_admin_user(AsyncMock(), email, password)
+
+    assert result is False
+    mock_query.assert_not_awaited()

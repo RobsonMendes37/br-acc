@@ -1,3 +1,14 @@
+// ==============================================================================
+// TCC BR-ACC | Padrão Estrutural Público — Empresa Sancionada Celebrando Novos Contratos
+// Terminologia Jurídica: Lei 14.133/21 Art. 156, IV • Lei 12.846/13 Art. 22 • Vigência Sancionatória
+// Fundamentação Legal Verificada: Lei nº 14.133/2021, Art. 156, IV e § 5º; Lei nº 12.846/2013, Art. 22 (CEIS/CNEP).
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12846.htm
+// Jurisprudência / Referência Técnica Verificada: Acórdão TCU nº 1.793/2011-Plenário e Acórdão TCU nº 1.371/2025-Plenário: É obrigatória a consulta prévia aos cadastros sancionatórios antes de celebrar ou prorrogar ajustes públicos.
+//   - Fonte oficial: https://pesquisa.apps.tcu.gov.br/documento/jurisprudencia-selecionada/JURISPRUDENCIA-SELECIONADA-28922
+//   - Fonte oficial: https://pesquisa.apps.tcu.gov.br/documento/jurisprudencia-selecionada/JURISPRUDENCIA-SELECIONADA-185771
+// Descrição Operacional do Filtro: Cruza datas de sanções ativas com contratações posteriores da mesma empresa no esquema público.
+// ==============================================================================
 MATCH (c:Company)
 WHERE elementId(c) = $company_id
    OR c.cnpj = $company_identifier

@@ -16,6 +16,7 @@ from bracc.middleware.security_headers import SecurityHeadersMiddleware
 from bracc.routers import (
     auth,
     baseline,
+    datasets,
     emendas,
     entity,
     graph,
@@ -24,7 +25,10 @@ from bracc.routers import (
     patterns,
     public,
     search,
+    snapshots,
+    tcc_anomalias,
 )
+from bracc.services.auth_service import ensure_admin_user
 from bracc.services.neo4j_service import ensure_schema
 
 _logger = logging.getLogger(__name__)
@@ -52,13 +56,25 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     driver = await init_driver()
     app.state.neo4j_driver = driver
     await ensure_schema(driver)
+    if settings.admin_email and settings.admin_password:
+        try:
+            async with driver.session(database=settings.neo4j_database) as session:
+                if await ensure_admin_user(
+                    session, settings.admin_email, settings.admin_password
+                ):
+                    _logger.info("Admin user created: %s", settings.admin_email)
+        except Exception:
+            _logger.exception("Admin bootstrap failed (API continues without it)")
     yield
     await close_driver()
 
 
 app = FastAPI(
-    title="BR-ACC API",
-    description="Brazilian public data graph analysis tool",
+    title="BR-ACC Audit API",
+    description=(
+        "BR-ACC Audit — Plataforma de auditoria pública contínua baseada em "
+        "grafos de conhecimento, ML explicável e GraphRAG"
+    ),
     version="0.1.0",
     lifespan=lifespan,
     redirect_slashes=False,
@@ -89,6 +105,9 @@ app.include_router(baseline.router)
 app.include_router(investigation.router)
 app.include_router(investigation.shared_router)
 app.include_router(emendas.router)
+app.include_router(tcc_anomalias.router)
+app.include_router(snapshots.router)
+app.include_router(datasets.router)
 
 
 @app.get("/health")

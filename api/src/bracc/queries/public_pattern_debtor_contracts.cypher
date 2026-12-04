@@ -1,3 +1,13 @@
+// ==============================================================================
+// TCC BR-ACC | Padrão Estrutural Público — Contratação de Devedor Inscrito em Dívida Ativa
+// Terminologia Jurídica: Lei 14.133/21 Art. 68, III • CF/88 Art. 195, § 3º • Regularidade Fiscal
+// Fundamentação Legal Verificada: Lei nº 14.133/2021, Art. 68, III (Regularidade perante a Fazenda Federal/Dívida Ativa); CTN (Lei nº 5.172/1966).
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+//   - Fonte oficial: https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm
+// Jurisprudência / Referência Técnica Verificada: Acórdão TCU nº 1.793/2011-Plenário: A manutenção de regularidade fiscal perante a Fazenda Pública e a Seguridade Social é requisito legal para habilitação e contratação.
+//   - Fonte oficial: https://pesquisa.apps.tcu.gov.br/documento/jurisprudencia-selecionada/JURISPRUDENCIA-SELECIONADA-28922
+// Descrição Operacional do Filtro: Relaciona contratos vencidos pela empresa à existência de inscrições concomitantes em dívida ativa (`Finance {type: 'divida_ativa'}`).
+// ==============================================================================
 MATCH (c:Company)
 WHERE elementId(c) = $company_id
    OR c.cnpj = $company_identifier

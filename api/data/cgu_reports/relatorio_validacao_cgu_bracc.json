@@ -1,0 +1,38 @@
+{
+  "timestamp_validacao": 1794522529.8272738,
+  "total_empresas_cgu_analisadas": 4,
+  "total_detectadas_bracc": 0,
+  "taxa_cobertura_percentual": 0.0,
+  "empresas_concordantes": [],
+  "empresas_nao_localizadas": [
+    {
+      "cnpj": "12345678000195",
+      "nome_cgu": "MEDTECH DISTRIBUIDORA LTDA",
+      "sancao_cgu": "Impedimento de Licitar",
+      "motivo_cgu": "Sobrepreço e entrega fictícia",
+      "status_validacao": "NAO_LOCALIZADO_AMOSTRA_ATUAL"
+    },
+    {
+      "cnpj": "98765432000110",
+      "nome_cgu": "BIOEQUIP SUPRIMENTOS HOSPITALARES",
+      "sancao_cgu": "Declaração de Inidoneidade",
+      "motivo_cgu": "Conluio societário e edital relâmpago",
+      "status_validacao": "NAO_LOCALIZADO_AMOSTRA_ATUAL"
+    },
+    {
+      "cnpj": "11223344000155",
+      "nome_cgu": "PAVIMENTADORA E ENGENHARIA BRASIL S/A",
+      "sancao_cgu": "Multa e Suspensão",
+      "motivo_cgu": "Estouro de limite de aditivos de 25%",
+      "status_validacao": "NAO_LOCALIZADO_AMOSTRA_ATUAL"
+    },
+    {
+      "cnpj": "55667788000199",
+      "nome_cgu": "DATASYSTEMS SOLUCOES DIGITAIS",
+      "sancao_cgu": "Rescisão Unilateral e CEIS",
+      "motivo_cgu": "Adesão desproporcional a SRP e capital irrisório",
+      "status_validacao": "NAO_LOCALIZADO_AMOSTRA_ATUAL"
+    }
+  ],
+  "metodologia": "Validação Cruzada Determinística com Grafo de Conhecimento BR-ACC"
+}
